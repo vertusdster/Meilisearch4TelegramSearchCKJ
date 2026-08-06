@@ -37,7 +37,6 @@ node_modules/
 
 # 文档和工具
 docs/
-*.md
 .ace-tool/
 .claude/
 .github/
