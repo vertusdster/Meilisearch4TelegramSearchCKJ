@@ -1,0 +1,16 @@
+"""
+Telegram 消息搜索 - 基于 MeiliSearch 的 Telegram 消息搜索工具
+
+支持 Telegram 消息的全文搜索和索引
+"""
+
+from importlib.metadata import PackageNotFoundError, version
+
+# 从 pyproject.toml 获取版本号
+try:
+    __version__ = version("tg-search")
+except PackageNotFoundError:
+    # 包未安装时使用开发版本号
+    __version__ = "0.0.0-dev"
+
+__all__ = ["__version__"]
