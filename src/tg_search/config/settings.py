@@ -1,4 +1,5 @@
 import ast
+import json
 import os
 from pathlib import Path
 
@@ -105,7 +106,11 @@ LOGGING2FILE_LEVEL = int(os.getenv("LOGGING2FILE_LEVEL", 30))
 
 ## 网络设置
 IPv6 = ast.literal_eval(os.getenv("IPv6", "False"))
-PROXY = os.getenv("PROXY", None)
+# PROXY 支持两种格式:
+#   - JSON dict: {"proxy_type": "socks5", "addr": "host", "port": 1080, "username": "u", "password": "p", "rdns": true}
+#   - 留空则不使用代理
+_proxy_raw = os.getenv("PROXY", None)
+PROXY = json.loads(_proxy_raw) if _proxy_raw else None
 
 ## 性能控制
 # 每次上传消息到Meilisearch的数量
