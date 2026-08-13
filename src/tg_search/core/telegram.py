@@ -239,7 +239,8 @@ class TelegramUserBot:
         if SESSION_STRING:
             self.session = StringSession(SESSION_STRING)
         else:
-            self.session = "session/user_bot_session"
+            # 复用 API auth 登录的 session(同一 TG 账号, signin 后即可用)
+            self.session = os.getenv("USER_BOT_SESSION_FILE", "session/api_auth.session")
 
         self.meili = meili_client
         self.white_list: list[int] = []
