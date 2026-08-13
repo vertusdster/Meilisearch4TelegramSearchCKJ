@@ -13,6 +13,7 @@ authors = [{name = "clionertr"}]
 
 dependencies = [
     "telethon>=1.38.0",
+    "python-socks>=2.0",
     "meilisearch>=0.33.0",
     "coloredlogs>=15.0",
     "pytz>=2024.1",
